@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.5.14 - 2026-12-04
+- Fixed somewhat rare client crash when **Particle Rain** is present.  
+
 ## 1.5.13 - 2026-08-25
 - Added `summoning.copper_horn_enabled` server config option to allow disabling Copper Horns. 
   - Uses vanilla feature disabling system (item becomes uncraftable, unusable and "Disabled Item" is shown in the tooltip)
