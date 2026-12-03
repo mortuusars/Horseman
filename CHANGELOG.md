@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.8 - 2026-12-04
+- Fixed somewhat rare client crash when **Particle Rain** is present.
+
 ## 1.7.7 - 2026-11-22
 - [Fabric] Fixed accesswidener not being applied causing crashes in some places 
 

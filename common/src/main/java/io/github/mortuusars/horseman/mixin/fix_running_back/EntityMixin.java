@@ -19,7 +19,7 @@ public abstract class EntityMixin {
 
     @Inject(method = "removeVehicle", at = @At(value = "HEAD"))
     private void removeVehicle(CallbackInfo ci) {
-        if (Config.Server.FIX_RUNNING_BACK_AFTER_DISMOUNT.get() &&
+        if (Config.Server.SPEC.isLoaded() && Config.Server.FIX_RUNNING_BACK_AFTER_DISMOUNT.get() &&
                 getVehicle() instanceof AbstractHorse horse && horse.getPassengers().size() == 1) {
             horse.getNavigation().stop();
         }
