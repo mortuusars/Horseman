@@ -47,6 +47,7 @@
     "shears_remove_chest.MobMixin",
     "summoning.AbstractHorseMixin",
     "summoning.CamelMixin",
+    "tame_with_item.AbstractChestedHorseMixin",
     "tame_with_item.HorseMixin"
   ],
   "injectors": {
