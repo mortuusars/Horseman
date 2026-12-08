@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.5.15 - 2026-12-08
+- Made config option `misc.allow_taming_horse_with_item_in_hand` work with Donkeys and Mules.
+
 ## 1.5.14 - 2026-12-04
 - Fixed somewhat rare client crash when **Particle Rain** is present.  
 
