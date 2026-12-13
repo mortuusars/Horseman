@@ -60,7 +60,7 @@ public abstract class AbstractContainerScreenMixin extends Screen {
                 && minecraft.options.keyInventory.matches(event)
                 && minecraft.hasControlDown()) {
             SwitchInventory.switchToInventory(((AbstractContainerScreen<?>)(Object) this));
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
             cir.setReturnValue(true);
         }
     }

@@ -1,12 +1,10 @@
 package io.github.mortuusars.horseman.neoforge;
 
-import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.serialization.MapCodec;
 import io.github.mortuusars.horseman.Horseman;
 import io.github.mortuusars.horseman.Register;
 import net.minecraft.advancements.triggers.CriterionTrigger;
-import net.minecraft.commands.synchronization.ArgumentTypeInfo;
-import net.minecraft.commands.synchronization.ArgumentTypeInfos;
+import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
@@ -45,7 +43,7 @@ public class RegisterImpl {
     public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, Horseman.ID);
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, Horseman.ID);
     public static final DeferredRegister<CriterionTrigger<?>> CRITERION_TRIGGERS = DeferredRegister.create(Registries.TRIGGER_TYPE, Horseman.ID);
-    public static final DeferredRegister<ArgumentTypeInfo<?, ?>> COMMAND_ARGUMENT_TYPES = DeferredRegister.create(Registries.COMMAND_ARGUMENT_TYPE, Horseman.ID);
+    public static final DeferredRegister<SerializableArgument.Type<?>> COMMAND_ARGUMENT_TYPES = DeferredRegister.create(Registries.COMMAND_ARGUMENT_TYPE, Horseman.ID);
     public static final DeferredRegister<MapCodec<? extends Feature>> WORLD_GEN_FEATURES = DeferredRegister.create(Registries.FEATURE_TYPE, Horseman.ID);
     public static final DeferredRegister.DataComponents DATA_COMPONENT_TYPES = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, Horseman.ID);
     public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(Registries.PARTICLE_TYPE, Horseman.ID);
@@ -69,18 +67,24 @@ public class RegisterImpl {
 
     public static <T extends Entity> Supplier<EntityType<T>> entityType(String name, EntityType.EntityFactory<T> factory, MobCategory category,
                                                                         float width, float height, int clientTrackingRange, boolean velocityUpdates, int updateInterval) {
-        return ENTITY_TYPES.register(name, () -> EntityType.Builder.of(factory, category)
-                .sized(width, height)
-                .clientTrackingRange(clientTrackingRange)
-                .setShouldReceiveVelocityUpdates(velocityUpdates)
-                .updateInterval(updateInterval)
-                .build(ResourceKey.create(Registries.ENTITY_TYPE, Horseman.identifier(name))));
+        return ENTITY_TYPES.register(name, () -> {
+            EntityType.Builder<T> builder = EntityType.Builder.of(factory, category)
+                    .sized(width, height)
+                    .clientTrackingRange(clientTrackingRange)
+                    .updateInterval(updateInterval);
+            if (!velocityUpdates) {
+                builder.dontTrackDeltas();
+            }
+            return builder.build(ResourceKey.create(Registries.ENTITY_TYPE, Horseman.identifier(name)));
+        });
     }
 
     public static <T extends Entity> Supplier<EntityType<T>> entityType(String name, EntityType.EntityFactory<T> factory, MobCategory category, boolean receiveVelocityUpdates, Consumer<EntityType.Builder<T>> typeBuilder) {
         return ENTITY_TYPES.register(name, () -> {
             EntityType.Builder<T> builder = EntityType.Builder.of(factory, category);
-            builder.setShouldReceiveVelocityUpdates(receiveVelocityUpdates);
+            if (!receiveVelocityUpdates) {
+                builder.dontTrackDeltas();
+            }
             typeBuilder.accept(builder);
             return builder.build(ResourceKey.create(Registries.ENTITY_TYPE, Horseman.identifier(name)));
         });
@@ -106,10 +110,8 @@ public class RegisterImpl {
         return CRITERION_TRIGGERS.register(name, supplier);
     }
 
-    public static <A extends ArgumentType<?>, T extends ArgumentTypeInfo.Template<A>, I extends ArgumentTypeInfo<A, T>>
-    Supplier<ArgumentTypeInfo<A, T>> commandArgumentType(String id, Class<A> infoClass, I argumentTypeInfo) {
-        return COMMAND_ARGUMENT_TYPES.register(id,
-                () -> ArgumentTypeInfos.registerByClass(infoClass, argumentTypeInfo));
+    public static <A extends SerializableArgument<?>> Supplier<SerializableArgument.Type<A>> commandArgumentType(String id, SerializableArgument.Type<A> type) {
+        return COMMAND_ARGUMENT_TYPES.register(id, () -> type);
     }
 
     public static <T extends Feature> DeferredHolder<MapCodec<? extends Feature>, MapCodec<T>> worldGenFeature(String name, Supplier<MapCodec<T>> featureSupplier) {
