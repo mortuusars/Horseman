@@ -7,7 +7,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.RenderHudEvent;
 
 @EventBusSubscriber(modid = Horseman.ID, value = Dist.CLIENT)
 public class NeoForgeClientEvents {
@@ -17,7 +17,7 @@ public class NeoForgeClientEvents {
     }
 
     @SubscribeEvent
-    public static void onRenderGuiPost(RenderGuiEvent.Post event) {
-        HorseStatsTooltip.extract(event.getGuiGraphics(), event.getPartialTick());
+    public static void onRenderHudPost(RenderHudEvent.Post event) {
+        HorseStatsTooltip.extract(event.getGuiGraphics());
     }
 }

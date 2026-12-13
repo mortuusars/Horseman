@@ -2,7 +2,6 @@ package io.github.mortuusars.horseman.mixin.transparent_mount;
 
 import io.github.mortuusars.horseman.client.TransparentMount;
 import net.minecraft.client.renderer.entity.state.EquineRenderState;
-import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
@@ -17,6 +16,6 @@ public abstract class LivingEntityRenderStateMixin implements TransparentMount.R
 
     @Override
     public void horseman$setOpacity(float opacity) {
-        horseman$opacity = Mth.clamp(opacity, 0, 1);
+        horseman$opacity = Math.clamp(opacity, 0, 1);
     }
 }

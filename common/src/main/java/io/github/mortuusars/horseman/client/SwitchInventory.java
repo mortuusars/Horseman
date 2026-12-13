@@ -2,6 +2,7 @@ package io.github.mortuusars.horseman.client;
 
 import io.github.mortuusars.horseman.Config;
 import io.github.mortuusars.horseman.Horseman;
+import io.github.mortuusars.horseman.mixin.switch_inventory.MouseHandlerAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.Screen;
@@ -31,8 +32,8 @@ public class SwitchInventory {
     public static void switchToInventory(AbstractContainerScreen<?> screen) {
         if (Minecraft.getInstance().player == null) return;
 
-        double cursorX = Minecraft.getInstance().mouseHandler.xpos();
-        double cursorY = Minecraft.getInstance().mouseHandler.ypos();
+        double cursorX = ((MouseHandlerAccessor) Minecraft.getInstance().mouseHandler).horseman$getXpos();
+        double cursorY = ((MouseHandlerAccessor) Minecraft.getInstance().mouseHandler).horseman$getYpos();
 
         screen.onClose();
         Minecraft.getInstance().gui.setScreen(new InventoryScreen(Minecraft.getInstance().player));
@@ -47,8 +48,8 @@ public class SwitchInventory {
         if (Minecraft.getInstance().player == null) return;
         // Cannot move cursor like from mount, because screen is opened later due to it being sent from server.
         // So we remember pos here, and set it when screen is initialized.
-        mouseX = Minecraft.getInstance().mouseHandler.xpos();
-        mouseY = Minecraft.getInstance().mouseHandler.ypos();
+        mouseX = ((MouseHandlerAccessor) Minecraft.getInstance().mouseHandler).horseman$getXpos();
+        mouseY = ((MouseHandlerAccessor) Minecraft.getInstance().mouseHandler).horseman$getYpos();
 
         screen.onClose();
         Minecraft.getInstance().player.sendOpenInventory();
