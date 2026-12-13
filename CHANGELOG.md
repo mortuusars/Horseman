@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.9 - 26.4 - 2026-12-13
+- Ported to 26.4. Thanks to _pajicadvance_.
+
 ## 1.7.9 - 2026-12-08
 - Made config option `misc.allow_taming_horse_with_item_in_hand` work with Donkeys and Mules. 
 
