@@ -15,14 +15,9 @@ dependencies {
     implementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forge_config_api_port_version}")
 
     localRuntime("mezz.jei:jei-${minecraft_version}-fabric:${jei_version}") { transitive = false }
-    localRuntime("net.mezzdev.config:mezz_config-${minecraft_version}-fabric:0.7.3") { transitive = false }
 
     common(project(path: ":common")) { transitive false }
     shadowCommon(project(path: ":common", configuration: "transformProductionFabric")) { transitive false }
-}
-
-processResources {
-    from(project(":common").file("src/main/resources/${mod_id}.accesswidener"))
 }
 
 sourcesJar {

@@ -5,7 +5,7 @@ import net.minecraft.world.inventory.Slot;
 
 public class LeadSlot extends Slot {
     public LeadSlot(Container container, int slot, int x, int y) {
-        super(container, slot, x, y, Section.EQUIPMENT);
+        super(container, slot, x, y);
     }
 
     @Override

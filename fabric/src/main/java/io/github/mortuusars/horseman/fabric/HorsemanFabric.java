@@ -1,6 +1,6 @@
 package io.github.mortuusars.horseman.fabric;
 
-import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
 import io.github.mortuusars.horseman.Config;
 import io.github.mortuusars.horseman.Horseman;
 import io.github.mortuusars.horseman.HorsemanServer;
@@ -14,7 +14,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.item.CreativeModeTabs;
-import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
+import net.neoforged.fml.config.ModConfig;
 import org.jetbrains.annotations.Nullable;
 
 public class HorsemanFabric implements ModInitializer {
@@ -25,8 +25,8 @@ public class HorsemanFabric implements ModInitializer {
     public void onInitialize() {
         Horseman.init();
 
-        ConfigRegistry.INSTANCE.register(Horseman.ID, ModConfig.Type.SYNCED, Config.Server.SPEC);
-        ConfigRegistry.INSTANCE.register(Horseman.ID, ModConfig.Type.LOCAL, Config.Common.SPEC);
+        ConfigRegistry.INSTANCE.register(Horseman.ID, ModConfig.Type.SERVER, Config.Server.SPEC);
+        ConfigRegistry.INSTANCE.register(Horseman.ID, ModConfig.Type.COMMON, Config.Common.SPEC);
         ConfigRegistry.INSTANCE.register(Horseman.ID, ModConfig.Type.CLIENT, Config.Client.SPEC);
 
         Horseman.Stats.register();

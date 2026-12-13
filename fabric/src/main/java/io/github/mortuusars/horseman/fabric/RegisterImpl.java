@@ -1,11 +1,13 @@
 package io.github.mortuusars.horseman.fabric;
 
+import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.serialization.MapCodec;
 import io.github.mortuusars.horseman.Horseman;
 import io.github.mortuusars.horseman.Register;
+import net.fabricmc.fabric.api.command.v2.ArgumentTypeRegistry;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.advancements.triggers.CriterionTrigger;
-import net.minecraft.commands.arguments.SerializableArgument;
+import net.minecraft.commands.synchronization.ArgumentTypeInfo;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.particles.ParticleOptions;
@@ -93,9 +95,10 @@ public class RegisterImpl {
         return () -> obj;
     }
 
-    public static <A extends SerializableArgument<?>> Supplier<SerializableArgument.Type<A>> commandArgumentType(String id, SerializableArgument.Type<A> type) {
-        Registry.register(BuiltInRegistries.COMMAND_ARGUMENT_TYPE, Horseman.identifier(id), type);
-        return () -> type;
+    public static <A extends ArgumentType<?>, T extends ArgumentTypeInfo.Template<A>, I extends ArgumentTypeInfo<A, T>>
+    Supplier<ArgumentTypeInfo<A, T>> commandArgumentType(String id, Class<A> infoClass, I argumentTypeInfo) {
+        ArgumentTypeRegistry.registerArgumentType(Horseman.identifier(id), infoClass, argumentTypeInfo);
+        return () -> argumentTypeInfo;
     }
 
     public static <T extends Feature> Supplier<MapCodec<? extends Feature>> worldGenFeature(String name, Supplier<MapCodec<T>> featureSupplier) {

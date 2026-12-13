@@ -1,6 +1,7 @@
 package io.github.mortuusars.horseman.client;
 
 import io.github.mortuusars.horseman.Config;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -14,8 +15,8 @@ import java.text.NumberFormat;
 import java.util.ArrayList;
 
 public class HorseStatsTooltip {
-    public static void extract(GuiGraphicsExtractor guiGraphics) {
-        if (!Config.Common.HORSE_STATS_TOOLTIP.get()) return;
+    public static boolean extract(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+        if (!Config.Common.HORSE_STATS_TOOLTIP.get()) return false;
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.gui.hud.isHidden()
               || minecraft.level == null
@@ -26,7 +27,7 @@ public class HorseStatsTooltip {
               || !(entityHitResult.getEntity() instanceof AbstractHorse abstractHorse)
               || (!abstractHorse.isFood(minecraft.player.getMainHandItem())
                     && !abstractHorse.isFood(minecraft.player.getOffhandItem()))) {
-            return;
+            return false;
         }
 
         NumberFormat numberFormat = DecimalFormat.getNumberInstance();
@@ -53,8 +54,9 @@ public class HorseStatsTooltip {
         int y = minecraft.getWindow().getGuiScaledHeight() / 2 - (int) (lines.size() / 2f * 9f);
 
         guiGraphics.setTooltipForNextFrame(minecraft.font, lines, x, y + 10);
-        guiGraphics.extractDeferredElements(); // Renders the tooltip
+        guiGraphics.extractDeferredElements(0, 0, 0); // Renders the tooltip
 
+        return true;
     }
 
     /**
